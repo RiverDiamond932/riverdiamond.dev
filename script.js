@@ -169,11 +169,11 @@ function startGlobe() {
   positionLinks(rot);
   sinkInstant();
   let drag = null;
-  let suppressClickUntil = 0;
+  let pressedLink = null;
   let firstSinkDone = false;
   wrap.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button !== 0 || drag) return;
-    suppressClickUntil = 0;
+    pressedLink = e.target.closest(".globe-link");
     if (!earthUp || liftTimer) return;
     drag = {
       id: e.pointerId,
@@ -215,7 +215,7 @@ function startGlobe() {
   });
   function endDrag(e) {
     if (!drag || (e.pointerId !== undefined && drag.id !== e.pointerId)) return;
-    if (drag.moved) suppressClickUntil = performance.now() + 350;
+    if (drag.moved || e.type !== "pointerup") pressedLink = null;
     if (drag.moved && drag.total !== 0) {
       autoStep = Math.sign(drag.total) * 0.022;
       const flung = e.type === "pointerup" && e.timeStamp - drag.time <= 120;
@@ -250,7 +250,10 @@ function startGlobe() {
   wrap.addEventListener(
     "click",
     (e) => {
-      if (e.detail !== 0 && performance.now() < suppressClickUntil) {
+      const link = e.target.closest(".globe-link");
+      const sameLink = link === pressedLink;
+      pressedLink = null;
+      if (e.detail !== 0 && link && !sameLink) {
         e.preventDefault();
         e.stopPropagation();
       }
@@ -1012,7 +1015,7 @@ cord.addEventListener("keydown", (e) => {
   e.preventDefault();
   if (!e.repeat && !document.querySelector(".intro")) pull();
 });
-if (document.body.classList.contains("mod"))
+if (cord)
   document.addEventListener(
     "touchstart",
     (e) => {
@@ -1084,3 +1087,5 @@ function frame(now) {
 }
 startGlobe();
 requestAnimationFrame(frame);
+
+// Этот файл создан с помощью ИИ.

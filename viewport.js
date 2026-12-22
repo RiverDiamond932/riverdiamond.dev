@@ -27,6 +27,8 @@ window.addEventListener("resize", updateViewportLayout);
 window.addEventListener("orientationchange", updateViewportLayout);
 coarsePointer.addEventListener("change", updateViewportLayout);
 function preventViewportGesture(e) {
+  if (e.type === "touchmove" && e.touches.length === 1 && root.classList.contains("home"))
+    return;
   if (e.cancelable) e.preventDefault();
 }
 for (const type of [
