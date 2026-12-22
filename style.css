@@ -230,7 +230,7 @@ html.phone .stack {
 }
 
 .downloads {
-  margin: 20px 0 24px;
+  margin: 20px 0 56px;
   width: 100%;
   border: 1px dashed var(--amber);
 }
@@ -351,15 +351,20 @@ html.compact .stack {
 }
 
 .chto {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
-  color: var(--amber);
-  text-align: center;
+  padding: 0 24px;
+  text-align: left;
 }
 
-.chto:hover,
-.chto:focus-visible {
+.chto-label {
+  display: inline-block;
+  color: var(--amber);
+  margin-bottom: 28px;
+  position: relative;
+  top: 18px;
+}
+
+.chto-label:hover,
+.chto-label:focus-visible {
   color: var(--background);
   background: var(--amber);
 }
@@ -403,6 +408,11 @@ html.compact .stack {
     grid-row: 1;
     min-width: 0;
     padding: 0 0 0 84px;
+  }
+
+  html.phone.compact .chto-label {
+    top: 0;
+    margin-bottom: 12px;
   }
 
   html.phone.compact .license {
