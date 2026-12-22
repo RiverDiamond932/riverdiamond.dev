@@ -22,8 +22,6 @@ const stateStore = {
     } catch (e) {}
   },
 };
-const txt = document.querySelector(".txt");
-const caret = document.querySelector(".caret");
 const intro = document.querySelector(".intro");
 const globe = document.querySelector(".globe");
 const linksBox = document.querySelector(".globe-links");
@@ -64,44 +62,6 @@ const regionEls = linksBox
       return a;
     })
   : [];
-const phrase = "Привет, я river_diamond";
-function playIntro() {
-  const typingEnd = 900 + phrase.length * 160;
-  const duration = typingEnd + 2500;
-  const saved = Math.min(
-    duration,
-    Math.max(0, Number(stateStore.getItem("introProgress")) || 0),
-  );
-  const startedAt = performance.now() - saved;
-  const cordCanvas = document.getElementById("cord");
-  if (cordCanvas) cordCanvas.style.visibility = "hidden";
-  function saveProgress() {
-    const elapsed = Math.min(duration, performance.now() - startedAt);
-    stateStore.setItem("introProgress", String(elapsed));
-    return elapsed;
-  }
-  function advance() {
-    const elapsed = saveProgress();
-    const n = Math.min(
-      phrase.length,
-      Math.max(0, Math.floor((elapsed - 900) / 160)),
-    );
-    txt.textContent = phrase.slice(0, n);
-    if (elapsed >= duration) {
-      stateStore.setItem("introSeen", "1");
-      stateStore.removeItem("introProgress");
-      window.removeEventListener("pagehide", saveProgress);
-      intro.remove();
-      if (cordCanvas) cordCanvas.style.visibility = "";
-      sinkInstant();
-      return;
-    }
-    const next = n < phrase.length ? 900 + (n + 1) * 160 : duration;
-    setTimeout(advance, Math.max(1, next - elapsed));
-  }
-  window.addEventListener("pagehide", saveProgress);
-  advance();
-}
 const ROWS = 26;
 const COLS = 40;
 const R = ROWS / 2;
@@ -450,14 +410,9 @@ function positionLinks(rot) {
     el.setAttribute("aria-hidden", String(!visible));
   });
 }
-if (stateStore.getItem("introSeen")) {
-  if (intro) intro.remove();
-  if (caret) caret.remove();
-  syncGlobeInteraction();
-  startGlobe();
-} else if (txt && intro && caret) {
-  playIntro();
-}
+if (intro) intro.remove();
+syncGlobeInteraction();
+startGlobe();
 const cord = document.getElementById("cord");
 const cctx = cord.getContext("2d");
 const CW = 420;
